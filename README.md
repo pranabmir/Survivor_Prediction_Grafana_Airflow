@@ -1,45 +1,109 @@
-Overview
-========
+# 🚢 Survivor Prediction System (End-to-End MLOps Project)
 
-Welcome to Astronomer! This project was generated after you ran 'astro dev init' using the Astronomer CLI. This readme describes the contents of the project, as well as how to run Apache Airflow on your local machine.
+An end-to-end Machine Learning system that predicts passenger survival using a production-grade MLOps architecture with automated pipelines, feature store, monitoring, and data drift detection.
 
-Project Contents
-================
+---
 
-Your Astro project contains the following files and folders:
+## 📌 Overview
 
-- dags: This folder contains the Python files for your Airflow DAGs. By default, this directory includes one example DAG:
-    - `example_astronauts`: This DAG shows a simple ETL pipeline example that queries the list of astronauts currently in space from the Open Notify API and prints a statement for each astronaut. The DAG uses the TaskFlow API to define tasks in Python, and dynamic task mapping to dynamically print a statement for each astronaut. For more on how this DAG works, see our [Getting started tutorial](https://www.astronomer.io/docs/learn/get-started-with-airflow).
-- Dockerfile: This file contains a versioned Astro Runtime Docker image that provides a differentiated Airflow experience. If you want to execute other commands or overrides at runtime, specify them here.
-- include: This folder contains any additional files that you want to include as part of your project. It is empty by default.
-- packages.txt: Install OS-level packages needed for your project by adding them to this file. It is empty by default.
-- requirements.txt: Install Python packages needed for your project by adding them to this file. It is empty by default.
-- plugins: Add custom or community plugins for your project to this file. It is empty by default.
-- airflow_settings.yaml: Use this local-only file to specify Airflow Connections, Variables, and Pools instead of entering them in the Airflow UI as you develop DAGs in this project.
+This project simulates a real-world ML system with:
 
-Deploy Your Project Locally
-===========================
+- Automated data pipelines using Airflow
+- Feature storage using Redis
+- Model training and inference using Scikit-learn
+- Data drift detection using Evidently
+- Monitoring using Prometheus and Grafana
+- Containerized deployment using Docker
 
-Start Airflow on your local machine by running 'astro dev start'.
+---
 
-This command will spin up five Docker containers on your machine, each for a different Airflow component:
+## 🏗️ Architecture
+        ┌──────────────┐
+        │   GCP Data   │
+        └──────┬───────┘
+               │
+        ┌──────▼───────┐
+        │   Airflow    │  (ETL Pipelines)
+        └──────┬───────┘
+               │
+        ┌──────▼───────┐
+        │   Redis      │  (Feature Store)
+        └──────┬───────┘
+               │
+        ┌──────▼───────┐
+        │   Flask App  │  (Inference API)
+        └──────┬───────┘
+               │
+ ┌─────────────▼─────────────┐
+ │  Model (Random Forest)    │
+ └─────────────┬─────────────┘
+               │
+ ┌─────────────▼─────────────┐
+ │ Drift Detection (Evidently)│
+ └─────────────┬─────────────┘
+               │
+ ┌─────────────▼─────────────┐
+ │ Prometheus + Grafana      │
+ └───────────────────────────┘
+ 
+---
 
-- Postgres: Airflow's Metadata Database
-- Scheduler: The Airflow component responsible for monitoring and triggering tasks
-- DAG Processor: The Airflow component responsible for parsing DAGs
-- API Server: The Airflow component responsible for serving the Airflow UI and API
-- Triggerer: The Airflow component responsible for triggering deferred tasks
+## ⚙️ Tech Stack
 
-When all five containers are ready the command will open the browser to the Airflow UI at http://localhost:8080/. You should also be able to access your Postgres Database at 'localhost:5432/postgres' with username 'postgres' and password 'postgres'.
+- **Orchestration**: Apache Airflow (Astro)
+- **Feature Store**: Redis
+- **ML Model**: Scikit-learn (Random Forest)
+- **Drift Detection**: Evidently
+- **Monitoring**: Prometheus & Grafana
+- **Backend**: Flask
+- **Containerization**: Docker
 
-Note: If you already have either of the above ports allocated, you can either [stop your existing Docker containers or change the port](https://www.astronomer.io/docs/astro/cli/troubleshoot-locally#ports-are-not-available-for-my-local-airflow-webserver).
+---
 
-Deploy Your Project to Astronomer
-=================================
+## 📂 Project Structure
+├── application.py # Flask app (inference + monitoring)
+├── src/ # Core ML components
+├── pipeline/ # Training pipeline
+├── dags/ # Airflow DAGs
+├── config/ # Configurations
+├── templates/ # UI
+├── static/ # CSS
+├── artifacts/ # Model and data
+├── Dockerfile
+├── docker-compose.yml
+├── prometheus.yml
+├── requirements.txt
 
-If you have an Astronomer account, pushing code to a Deployment on Astronomer is simple. For deploying instructions, refer to Astronomer documentation: https://www.astronomer.io/docs/astro/deploy-code/
 
-Contact
-=======
+---
 
-The Astronomer CLI is maintained with love by the Astronomer team. To report a bug or suggest a change, reach out to our support.
+## 🔄 Pipeline Flow
+
+1. **Data Ingestion**
+   - Airflow DAGs fetch and process data
+
+2. **Feature Engineering**
+   - Features are transformed and stored in Redis
+
+3. **Model Training**
+   - Random Forest model is trained on historical data
+
+4. **Prediction**
+   - Flask API serves real-time predictions
+
+5. **Drift Detection**
+   - Incoming batch data is compared with historical data using Evidently
+
+6. **Monitoring**
+   - Prometheus collects metrics
+   - Grafana visualizes system performance
+
+---
+
+## 📊 Monitoring Metrics
+
+- Prediction count
+- Drift detection count
+- API performance metrics
+
+---
