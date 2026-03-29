@@ -1,0 +1,13 @@
+pandas
+numpy
+# numpy==1.26.4
+setuptools
+apache-airflow-providers-postgres
+# apache-airflow-providers-google
+psycopg2-binary
+scikit-learn
+imbalanced-learn
+redis
+flask
+# alibi-detect
+evidently

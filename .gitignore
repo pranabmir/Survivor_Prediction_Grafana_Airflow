@@ -1,0 +1,60 @@
+.git
+.env
+.DS_Store
+airflow_settings.yaml
+__pycache__/
+astro
+.venv
+airflow-webserver.pid
+webserver_config.py
+airflow.cfg
+airflow.db
+keys
+
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+logs/
+*.log
+
+# Environment variables / secrets
+.env
+
+# Credentials / keys
+include/
+keys/
+
+# Build / packaging
+*.egg-info/
+build/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Airflow / Astro
+.astro/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Jupyter (if any later)
+.ipynb_checkpoints/
+
+# Artifacts (keep model, ignore raw data)
+artifacts/raw/
+
+# Optional: ignore models if needed later
+artifacts/models/
